@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Machine-specific files
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.idea/
+.vscode/

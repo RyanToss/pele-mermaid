@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f7">
+    <title>Pele Mermaid 渲染器</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" data-icon="diagram"></span>
+          <h1>Mermaid 渲染器</h1>
+        </div>
+        <div class="downloads" aria-label="下载图表">
+          <button id="download-svg" disabled><span data-icon="download"></span>下载 SVG</button>
+          <button id="download-png" class="primary" disabled><span data-icon="download"></span>下载 PNG</button>
+        </div>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="panel editor" aria-labelledby="source-heading">
+        <div class="panel-bar">
+          <h2 id="source-heading"><span data-icon="code"></span><label for="source">Mermaid 源码</label></h2>
+          <button id="example" class="quiet">载入示例</button>
+        </div>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="render-error" placeholder="在此粘贴或输入 Mermaid 源码"></textarea>
+        <div class="panel-footer">
+          <span id="line-count"></span>
+          <span>Mermaid</span>
+        </div>
+      </section>
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="panel-bar">
+          <h2 id="preview-heading"><span data-icon="eye"></span>图表预览</h2>
+          <div class="theme-control">
+            <label for="theme">样式</label>
+            <select id="theme">
+              <option value="clean">简洁</option>
+              <option value="soft">柔和配色</option>
+              <option value="dark">深色</option>
+            </select>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <div id="viewport" class="viewport" role="region" aria-label="可滚动的图表画布" tabindex="0">
+            <div class="diagram-wrap">
+              <img id="diagram" alt="Mermaid 图表预览" hidden>
+              <p id="empty" class="empty">输入 Mermaid 源码后，图表将在这里显示。</p>
+            </div>
+          </div>
+          <div class="zoom" aria-label="预览缩放">
+            <button id="zoom-in" aria-label="放大" title="放大" disabled><span data-icon="plus"></span></button>
+            <button id="zoom-out" aria-label="缩小" title="缩小" disabled><span data-icon="minus"></span></button>
+            <button id="zoom-fit" aria-label="适应画布" title="适应画布" disabled><span data-icon="fit"></span></button>
+          </div>
+        </div>
+        <p id="render-error" class="message error" role="alert" hidden></p>
+        <div class="panel-footer">
+          <span id="status" role="status"></span>
+          <span id="scale"></span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
